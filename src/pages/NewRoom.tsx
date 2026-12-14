@@ -1,4 +1,4 @@
-import { Link, useHistory} from 'react-router-dom'
+import { Link, useNavigate} from 'react-router-dom'
 import { FormEvent, useState } from 'react'
 import { database } from '../services/firebase'
 
@@ -14,7 +14,7 @@ import '../styles/auth.scss'
 
 export function NewRoom () {
  const { user } = useAuth()
- const history = useHistory()
+ const navigate = useNavigate()
  const [newRoom, setNewRoom] = useState('');
 
 async function handleCreateRoom (event: FormEvent) {
@@ -31,7 +31,7 @@ async function handleCreateRoom (event: FormEvent) {
         authorId: user?.id,
     })
 
-    history.push(`/rooms/${firebaseRoom.key}`)
+    navigate(`/rooms/${firebaseRoom.key}`)
 }
 
     return  (
