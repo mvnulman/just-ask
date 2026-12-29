@@ -1,4 +1,4 @@
-import { useHistory, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 import logoImg from "../assets/images/logo.svg";
 import deleteImg from "../assets/images/delete.svg";
@@ -19,9 +19,9 @@ type RoomParams = {
 
 export function AdminRoom() {
   // const {user} = useAuth()
-  const history = useHistory();
+  const navigate = useNavigate();
   const params = useParams<RoomParams>();
-  const roomId = params.id;
+  const roomId = params.id ?? "";
 
   const { title, questions } = useRoom(roomId);
 
@@ -32,7 +32,7 @@ export function AdminRoom() {
       endedAt: new Date(),
     });
 
-    history.push("/");
+    navigate("/");
   }
 
   async function handleDeleteQuestion(questionId: string) {
@@ -59,7 +59,7 @@ export function AdminRoom() {
         <div className="content">
           <img src={logoImg} alt="just ask logo" />
           <div>
-            <RoomCode code={params.id} />
+            <RoomCode code={roomId} />
             <Button isOutlined onClick={handleEndRoom}>
               Close room
             </Button>

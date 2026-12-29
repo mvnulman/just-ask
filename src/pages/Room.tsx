@@ -17,7 +17,7 @@ type RoomParams = {
 export function Room() {
   const { user } = useAuth();
   const params = useParams<RoomParams>();
-  const roomId = params.id;
+  const roomId = params.id ?? "";
   const [newQuestion, setNewQuestion] = useState("");
   const { title, questions } = useRoom(roomId);
 
@@ -66,7 +66,7 @@ export function Room() {
       <header>
         <div className="content">
           <img src={logoImg} alt="just ask logo" />
-          <RoomCode code={params.id} />
+          <RoomCode code={roomId} />
         </div>
       </header>
 
